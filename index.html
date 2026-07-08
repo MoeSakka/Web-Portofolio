@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Priandika Bayu Firdaus | Security Researcher Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #0f172a;       /* Slate 900 */
+            --bg-card: #1e293b;       /* Slate 800 */
+            --bg-nav: rgba(15, 23, 42, 0.8);
+            --accent: #38bdf8;        /* Sky 400 (Cyber Tech Blue) */
+            --text-main: #f1f5f9;     /* Slate 100 */
+            --text-muted: #94a3b8;    /* Slate 400 */
+            --border-color: #334155;  /* Slate 700 */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            line-height: 1.7; 
+            color: var(--text-main); 
+            background-color: var(--bg-main);
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+        }
+        .nav-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--text-main); }
+
+        /* Hero Section */
+        header { 
+            padding: 10rem 5% 6rem 5%; 
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+        .hero-text { flex: 1; }
+        .hero-text h1 { font-size: 3rem; font-weight: 700; line-height: 1.2; margin-bottom: 1rem; letter-spacing: -0.02em; }
+        .hero-text p { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2rem; }
+        .profile-img { 
+            width: 220px; height: 220px; 
+            border-radius: 24px; 
+            border: 2px solid var(--border-color); 
+            object-fit: cover;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Container & Global Sections */
+        .container { width: 90%; max-width: 1100px; margin: auto; padding-bottom: 5rem; }
+        section { padding: 3rem 0; border-top: 1px solid var(--border-color); }
+        
+        h2 { 
+            font-size: 1.8rem; 
+            font-weight: 700; 
+            margin-bottom: 2.5rem; 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+        h2::before { content: '//'; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+        h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main); }
+        h4 { font-size: 1rem; color: var(--accent); font-family: 'JetBrains Mono', monospace; font-weight: 500; margin-bottom: 1rem; }
+
+        /* Grid System */
+        .grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; }
+        
+        /* Timeline */
+        .timeline { list-style: none; }
+        .timeline li { padding-left: 2rem; border-left: 2px solid var(--border-color); position: relative; margin-bottom: 2rem; }
+        .timeline li::before { 
+            content: ''; width: 10px; height: 10px; 
+            background: var(--bg-main); 
+            border: 2px solid var(--accent);
+            border-radius: 50%; position: absolute; left: -6px; top: 8px; 
+        }
+        .timeline-date { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); margin-bottom: 0.25rem; }
+
+        /* Skills/Badges */
+        .skills-container { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .skill-badge { 
+            background: var(--bg-card); 
+            color: var(--text-main); 
+            padding: 0.5rem 1rem; 
+            border-radius: 12px; 
+            font-size: 0.9rem; 
+            font-weight: 500; 
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+        .skill-badge:hover { border-color: var(--accent); transform: translateY(-2px); }
+        
+        .tech-stack-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+        }
+
+        /* Projects Section */
+        .project-list-vertical { display: flex; flex-direction: column; gap: 2.5rem; }
+        .project-card { 
+            background: var(--bg-card); 
+            padding: 2.5rem; 
+            border: 1px solid var(--border-color); 
+            border-radius: 16px; 
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .project-card:hover { 
+            border-color: #475569;
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .project-meta { display: flex; gap: 1.5rem; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; }
+        .project-desc { color: var(--text-muted); margin-bottom: 1.5rem; }
+        
+        .results-box {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border-color);
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+        .results-box ul { list-style: none; }
+        .results-box li { margin-bottom: 0.5rem; font-size: 0.95rem; padding-left: 1.2rem; position: relative; }
+        .results-box li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+
+        a { color: var(--accent); text-decoration: none; transition: opacity 0.3s; }
+        a:hover { opacity: 0.8; }
+        
+        .btn-demo { 
+            display: inline-flex; 
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent); 
+            color: var(--bg-main) !important; 
+            padding: 0.75rem 1.5rem; 
+            border-radius: 10px; 
+            font-weight: 600; 
+            font-size: 0.95rem;
+            transition: all 0.3s; 
+        }
+        .btn-demo:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3); }
+
+        /* Contact Section */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .contact-card:hover { border-color: var(--accent); }
+        .contact-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.25rem; font-family: 'JetBrains Mono', monospace; }
+
+        @media (max-width: 900px) {
+            header { flex-direction: column-reverse; text-align: center; padding-top: 8rem; gap: 2rem; }
+            .grid-2 { grid-template-columns: 1fr; gap: 3rem; }
+            .nav-links { display: none; } /* Simpel untuk portofolio satu halaman */
+            .hero-text h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-logo">PRIANDIKA.BAYU()</a>
+            <ul class="nav-links">
+                <li><a href="#about">Profil</a></li>
+                <li><a href="#sertifikasi">Sertifikasi</a></li>
+                <li><a href="#keahlian">Keahlian</a></li>
+                <li><a href="#proyek">Proyek</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="about">
+        <div class="hero-text">
+            <h1>Muhammad Priandika Bayu Firdaus</h1>
+            <p>Computer Engineering Graduate & Cybersecurity Researcher</p>
+            <div style="color: var(--text-muted); font-size: 1rem; max-width: 650px;">
+                Lulusan S1 Teknik Komputer dari Universitas Amikom Yogyakarta dengan konsentrasi pada keamanan siber. Fokus pada analisis kerentanan sistem, forensik aplikasi, dan optimasi infrastruktur jaringan komputer.
+            </div>
+        </div>
+        <img src="profile.jpg" alt="Muhammad Priandika Bayu Firdaus" class="profile-img">
+    </header>
+
+    <div class="container">
+        
+        <div class="grid-2">
+            <section>
+                <h2>Profil Profesional</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                    Memiliki basis pengetahuan yang kuat di bidang keamanan siber ofensif dan defensif serta rekayasa jaringan yang divalidasi oleh serangkaian sertifikasi Cisco global. Berpengalaman dalam mengevaluasi keamanan perangkat lunak menggunakan arsitektur mutakhir serta mengutamakan aspek ketelitian sistemis dan manajemen risiko dalam kerja tim.
+                </p>
+            </section>
+
+            <section id="pendidikan">
+                <h2>Pendidikan</h2>
+                <ul class="timeline">
+                    <li>
+                        <div class="timeline-date">2022 - 2026</div>
+                        <h3>Universitas Amikom Yogyakarta</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">S1 Teknik Komputer (Cybersecurity)</p>
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--accent); margin-top: 0.25rem;">IPK: 3.73 / 4.00</div>
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+        <section id="sertifikasi">
+            <h2>Sertifikasi Global</h2>
+            <div class="skills-container">
+                <div class="skill-badge" style="width: 100%; max-width: 48%; display: flex; justify-content: space-between; align-items: center;">
+                    <span>Network Security</span>
+                    <span style="color: var(--accent); font-size: 0.8rem; font-family: 'JetBrains Mono'">Cisco Academy</span>
+                </div>
+                <div class="skill-badge" style="width: 100%; max-width: 48%; display: flex; justify-content: space-between; align-items: center;">
+                    <span>CCNAv7: Enterprise Networking, Security, & Automation</span>
+                    <span style="color: var(--accent); font-size: 0.8rem; font-family: 'JetBrains Mono'">Cisco Academy</span>
+                </div>
+                <div class="skill-badge" style="width: 100%; max-width: 48%; display: flex; justify-content: space-between; align-items: center;">
+                    <span>CCNAv7: Switching, Routing, & Wireless Essentials</span>
+                    <span style="color: var(--accent); font-size: 0.8rem; font-family: 'JetBrains Mono'">Cisco Academy</span>
+                </div>
+                <div class="skill-badge" style="width: 100%; max-width: 48%; display: flex; justify-content: space-between; align-items: center;">
+                    <span>CCNAv7: Introduction to Networks</span>
+                    <span style="color: var(--accent); font-size: 0.8rem; font-family: 'JetBrains Mono'">Cisco Academy</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="keahlian">
+            <h2>Keahlian Utama</h2>
+            <div class="skills-container">
+                <span class="skill-badge">Cybersecurity Dasar</span>
+                <span class="skill-badge">Jaringan Komputer (Routing & Switching)</span>
+                <span class="skill-badge">Troubleshooting Jaringan</span>
+                <span class="skill-badge">Python Development</span>
+                <span class="skill-badge">MySQL / Database Relasional</span>
+                <span class="skill-badge">Cloud Computing</span>
+                <span class="skill-badge">HTML5 & CSS3 Interface Design</span>
+                <span class="skill-badge">Data Entry & Analisis</span>
+            </div>
+        </section>
+
+        <section id="proyek">
+            <h2>Proyek Komprehensif</h2>
+            <div class="project-list-vertical">
+                
+                <div class="project-card">
+                    <div class="project-meta">
+                        <span>Penelitian Akademik (Skripsi)</span>
+                        <span>•</span>
+                        <span style="color: var(--accent);">Januari 2026</span>
+                    </div>
+                    <h3>Analisis Kerentanan Aplikasi Marketplace Menggunakan Metode SAST</h3>
+                    <h4>FRAMEWORK: MOBILE SECURITY FRAMEWORK (MOBSF) & OWASP MOBILE TOP 10</h4>
+                    
+                    <p class="project-desc">
+                        Melakukan pengujian penetrasi statis (Static Application Security Testing) secara independen terhadap tiga platform e-commerce terbesar di Indonesia (Shopee, Tokopedia, Lazada) versi resmi rilisan terbaru. Penelitian berfokus pada audit perizinan manifest (AndroidManifest.xml), pelacakan kebocoran data (*data leakage*), manipulasi kriptografi lemah, dan kepatuhan privasi data.
+                    </p>
+                    
+                    <div class="results-box">
+                        <div style="font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; color: var(--accent);">Hasil Temuan Komparatif:</div>
+                        <ul>
+                            <li><strong>Shopee (v3.65.30):</strong> Struktur kode paling kokoh (Skor Keamanan: 50/100, hanya 9 temuan kritis), namun memiliki indeks agresivitas privasi tertinggi (10 tracker aktif, izin kontak intrusif).</li>
+                            <li><strong>Tokopedia (v3.346.0):</strong> Berada pada level moderat (Skor Keamanan: 45/100, 11 temuan kritis) dengan dominasi kerentanan tingkat menengah pada komponen internal.</li>
+                            <li><strong>Lazada (v7.90.1):</strong> Struktur internal paling rentan (Skor Keamanan: 43/100, 15 temuan kritis), namun paling patuh pada minimalisme data pihak ketiga (hanya menggunakan 6 tracker).</li>
+                        </ul>
+                    </div>
+
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <span class="tech-stack-tag">MobSF Engine</span>
+                        <span class="tech-stack-tag">SAST</span>
+                        <span class="tech-stack-tag">APK Decompilation</span>
+                        <span class="tech-stack-tag">OWASP Mobile</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-meta">
+                        <span>Front-End Proyek Perusahaan</span>
+                        <span>•</span>
+                        <span style="color: var(--accent);">Live Production ready</span>
+                    </div>
+                    <h3>Pengembangan Aplikasi Web Interaktif - Brodie Studio</h3>
+                    <h4>FRAMEWORK: VANILLA JAVASCRIPT, HTML5, CSS3 GRID & FLEXBOX</h4>
+                    
+                    <p class="project-desc">
+                        Merancang struktur arsitektur antarmuka dan logika front-end untuk landing page komersial Brodie Studio (Sektor Industri Sablon Baju). Sistem dibuat interaktif untuk memvalidasi performa operasional toko digital tanpa dependensi *heavy framework*.
+                    </p>
+                    
+                    <div class="results-box">
+                        <div style="font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; color: var(--accent);">Spesifikasi Rekayasa Fitur:</div>
+                        <ul>
+                            <li><strong>Optimasi Navigasi:</strong> Modul pencarian berbasis *smooth scroll animation* dengan integrasi offset dinamis sesuai tinggi header.</li>
+                            <li><strong>Manajemen Galeri Klien:</strong> Pembuatan arsitektur sistem modal gambar menggunakan manipulasi DOM Vanilla JavaScript murni untuk meningkatkan kecepatan render katalog produk secara instan.</li>
+                            <li><strong>Komponen Kontak Operasional:</strong> Sinkronisasi API luar melalui integrasi peta interaktif (iframe Maps) dan otomatisasi Call-to-Action (CTA) langsung menuju WhatsApp Bisnis dan Instagram.</li>
+                        </ul>
+                    </div>
+
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                        <span class="tech-stack-tag">HTML5 Semantic</span>
+                        <span class="tech-stack-tag">CSS Grid System</span>
+                        <span class="tech-stack-tag">Vanilla JS DOM</span>
+                        <span class="tech-stack-tag">Responsive Engineering</span>
+                    </div>
+
+                    <a href="brodie-studio/index.html" target="_blank" class="btn-demo">
+                        Buka Aplikasi Web (Live Demo) ↗
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="kontak">
+            <h2>Informasi Kontak</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-label">Lokasi Rumah</div>
+                    <div style="font-weight: 500;">Magelang, Indonesia</div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-label">Email Utama</div>
+                    <div><a href="mailto:dikasan00@gmail.com">dikasan00@gmail.com</a></div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-label">Telepon / WA</div>
+                    <div style="font-weight: 500;">089601747292</div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-label">Repositori</div>
+                    <div><a href="https://github.com/MoeSakka/" target="_blank">github.com/MoeSakka/</a></div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
